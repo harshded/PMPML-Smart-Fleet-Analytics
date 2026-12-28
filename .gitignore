@@ -1,0 +1,29 @@
+# Secrets, keys, and local environment variables
+*.pem
+*.key
+.env
+.env.*
+!.env.example
+
+# Large Power BI binary files (publish .pbit template + assets/*.png screenshots instead)
+*.pbix
+
+# Raw data dumps and local exports
+*.csv
+*.parquet
+*.json
+*.gz
+*.db
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# OS / Office temp files
+.DS_Store
+Thumbs.db
+~$*.docx
+~$*.xlsx
