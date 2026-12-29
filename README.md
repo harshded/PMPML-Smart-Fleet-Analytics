@@ -135,7 +135,9 @@ For the column-level schema, data dictionary, star-schema details, and Power BI 
 │   └── gemini_notebook_upload_pack.md
 ├── .env.example
 ├── .gitignore
+├── packages.txt
 ├── requirements.txt
+├── streamlit_app.py
 └── README.md
 ```
 
@@ -143,6 +145,8 @@ For the column-level schema, data dictionary, star-schema details, and Power BI 
 
 | File | Purpose |
 |---|---|
+| `streamlit_app.py` | Interactive Streamlit 4-layer analytics replica operating on in-memory simulated Pune bus/signal telemetry. |
+| `packages.txt` | System package manifest (`unixodbc-dev`) for clean `pyodbc` builds on Streamlit Community Cloud. |
 | `src/pmpml_generator.py` | Simulates telemetry for 2,000 CNG and EV buses and publishes data to S3 and SQS. |
 | `src/signal_telemetry_generator.py` | Simulates the phase state of 100 traffic signals and publishes data to S3 and SQS. |
 | `src/lambda_etl_coordinator.py` | Uses SQS-triggered AWS Lambda orchestration to launch the AWS Glue ETL job. |
@@ -264,6 +268,22 @@ The risk indicators represent the project's rule-based scoring approach and shou
 - Average distance to signal.
 - Hard-braking counts by VIN, route, and signal phase.
 - Supporting operational KPIs.
+
+---
+
+## Interactive Demo (Streamlit Community Cloud)
+
+- **Live Demo (Streamlit Community Cloud):** [`https://harshded-pmpml-smart-fleet.streamlit.app`](https://harshded-pmpml-smart-fleet.streamlit.app)
+
+### Why a Streamlit Replica?
+Power BI **Publish-to-Web is disabled** on the institutional student tenant, and the live **Amazon RDS SQL Server / Amazon Athena** backend is kept offline for cost control and credential security. To provide an interactive browser experience without exposing infrastructure secrets, `streamlit_app.py` replicates the **4-Layer Power BI Decision Suite** (Descriptive, Diagnostic, Predictive Rule-Based, and Prescriptive) entirely **in memory**—implementing the same Pune telemetry generator logic (`src/pmpml_generator.py`, `src/signal_telemetry_generator.py`) and Athena SQL transformations (`sql/02_enriched_analytics_ctas.sql`: fuel-specific risk scoring, `LAG()` hard-braking detection, and Haversine `±0.01°` signal proximity).
+
+### Run Locally
+
+```bash
+pip install -r requirements.txt
+streamlit run streamlit_app.py
+```
 
 ---
 
