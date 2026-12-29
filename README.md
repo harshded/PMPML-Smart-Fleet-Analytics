@@ -9,6 +9,14 @@
 
 ---
 
+## Executive Impact & Contribution Highlights
+
+- **Architected** an end-to-end 4-layer AWS cloud telemetry pipeline (`EC2 → S3 → SQS → Lambda → Glue → Athena → RDS SQL Server`) simulating live Pune public-transit GPS & traffic-signal streams to eliminate blind spots in route-delay monitoring.
+- **Engineered** an Athena SQL Haversine geospatial join (`distance_to_signal_km`) and DDL schema to pinpoint bus-to-signal congestion bottlenecks across major urban corridors.
+- **Delivered** a 4-page Power BI executive dashboard and an interactive in-memory **Streamlit replica** (`streamlit_app.py`) enabling recruiters and transit planners to inspect fleet KPIs, depot utilization, and congestion heatmaps without live RDS credentials.
+
+---
+
 ## Interactive Demo (Streamlit Community Cloud)
 
 
