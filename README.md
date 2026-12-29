@@ -206,12 +206,12 @@ The Power BI report, `PMPML_Smart_Fleet_Analytics.pbix`, is organized into four 
 
 ### 1. Descriptive Analytics — Fleet Overview
 
-<details>
-<summary>View dashboard screenshot</summary>
+
+
 
 ![Descriptive Analytics — Fleet Overview](assets/01_descriptive_overview.png)
 
-</details>
+
 
 **14 visuals**, including:
 
@@ -224,12 +224,10 @@ The Power BI report, `PMPML_Smart_Fleet_Analytics.pbix`, is organized into four 
 
 ### 2. Diagnostic Analytics — Root-Cause Exploration
 
-<details>
-<summary>View dashboard screenshot</summary>
+
 
 ![Diagnostic Analytics — Root-Cause Exploration](assets/02_diagnostic_root_cause.png)
 
-</details>
 
 **6 visuals**, including:
 
@@ -239,12 +237,10 @@ The Power BI report, `PMPML_Smart_Fleet_Analytics.pbix`, is organized into four 
 
 ### 3. Predictive Analytics — Risk Monitoring
 
-<details>
-<summary>View dashboard screenshot</summary>
+
 
 ![Predictive Analytics — Risk Monitoring](assets/03_predictive_risk_alerts.png)
 
-</details>
 
 **7 visuals**, including:
 
@@ -256,12 +252,11 @@ The risk indicators represent the project's rule-based scoring approach and shou
 
 ### 4. Prescriptive Analytics — Recommended Actions
 
-<details>
-<summary>View dashboard screenshot</summary>
+
 
 ![Prescriptive Analytics — Recommended Actions](assets/04_prescriptive_actions.png)
 
-</details>
+
 
 **4 visuals**, including:
 
