@@ -273,7 +273,14 @@ The risk indicators represent the project's rule-based scoring approach and shou
 
 ## Interactive Demo (Streamlit Community Cloud)
 
-- **Live Demo (Streamlit Community Cloud):** [`https://harshded-pmpml-smart-fleet.streamlit.app`](https://harshded-pmpml-smart-fleet.streamlit.app)
+
+ [![Streamlit App](https://img.shields.io/badge/Streamlit_App-Live_Dashboard_-FF4B4B?logo=streamlit&logoColor=white)](https://pmpml-smart-fleet-analytics.streamlit.app/)
+
+- **Live Demo (Streamlit Community Cloud):** [`https://pmpml-smart-fleet-analytics.streamlit.app/`](https://pmpml-smart-fleet-analytics.streamlit.app/)
+
+
+
+
 
 ### Why a Streamlit Replica?
 Power BI **Publish-to-Web is disabled** on the institutional student tenant, and the live **Amazon RDS SQL Server / Amazon Athena** backend is kept offline for cost control and credential security. To provide an interactive browser experience without exposing infrastructure secrets, `streamlit_app.py` replicates the **4-Layer Power BI Decision Suite** (Descriptive, Diagnostic, Predictive Rule-Based, and Prescriptive) entirely **in memory**—implementing the same Pune telemetry generator logic (`src/pmpml_generator.py`, `src/signal_telemetry_generator.py`) and Athena SQL transformations (`sql/02_enriched_analytics_ctas.sql`: fuel-specific risk scoring, `LAG()` hard-braking detection, and Haversine `±0.01°` signal proximity).
