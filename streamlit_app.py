@@ -383,18 +383,35 @@ st.info(
     "Amazon Athena infrastructure is kept offline for cost control and credential security."
 )
 
+with st.expander("Quick Guide: How to Use This Fleet Suite & Key Concepts Explained", expanded=False):
+    st.markdown(
+        """
+        **How to explore the 4 analytical layers:**
+        - Use the **left sidebar** to filter by route (`R-10`–`R-100`), fuel type (`CNG` / `Electric`), random seed, or number of 3-second telemetry bursts.
+        - **Tab 1 (Descriptive):** View live KPIs, the Pune GPS bus map, fuel split, and speed trends.
+        - **Tab 2 (Diagnostic):** Inspect how CNG engine heat, vibration spikes, and route-level hard braking drive risk.
+        - **Tab 3 (Predictive):** Monitor rule-based High/Moderate/Low risk gauges and route risk trends.
+        - **Tab 4 (Prescriptive):** Review signal proximity and prioritized maintenance dispatch actions per bus.
+
+        **Key concepts in plain English:**
+        - **LAG() Hard Braking:** Compares each bus's speed against its previous 3-second ping to catch sudden drops (`> 5 km/h`).
+        - **Haversine Distance:** Measures real-world distance (in meters) between each bus and the nearest traffic signal inside a `±0.01°` GPS box.
+        - **Rule-Based Risk Score:** Combines vibration + engine temperature (CNG) or battery charge level (EV) to flag buses needing depot inspection.
+        """
+    )
+
 with st.expander(
     "Verified AWS Pipeline Snapshot Metrics (Full 13.9M-Record Batch Run — Reference Benchmark)",
     expanded=True,
 ):
     snap_cols = st.columns(7)
-    snap_cols[0].metric("Records Processed", VERIFIED_SNAPSHOT["records_processed"])
-    snap_cols[1].metric("S3 Parquet Footprint", VERIFIED_SNAPSHOT["parquet_footprint"])
-    snap_cols[2].metric("High-Risk Flagged", VERIFIED_SNAPSHOT["high_risk_flagged"])
-    snap_cols[3].metric("Snapshot Avg Speed", VERIFIED_SNAPSHOT["avg_speed_kmh"])
-    snap_cols[4].metric("Hard-Braking Events", VERIFIED_SNAPSHOT["hard_braking_events"])
-    snap_cols[5].metric("Avg Signal Distance", VERIFIED_SNAPSHOT["avg_distance_m"])
-    snap_cols[6].metric("RDS Query Latency", VERIFIED_SNAPSHOT["query_latency"])
+    snap_cols[0].metric("Records Processed", VERIFIED_SNAPSHOT["records_processed"], help="Total simulated bus & signal pings processed across the AWS pipeline.")
+    snap_cols[1].metric("S3 Parquet Footprint", VERIFIED_SNAPSHOT["parquet_footprint"], help="Compressed columnar Parquet storage size in Amazon S3.")
+    snap_cols[2].metric("High-Risk Flagged", VERIFIED_SNAPSHOT["high_risk_flagged"], help="Buses flagged for immediate depot inspection in the reference snapshot.")
+    snap_cols[3].metric("Snapshot Avg Speed", VERIFIED_SNAPSHOT["avg_speed_kmh"], help="Fleet-wide average operating speed across Pune routes.")
+    snap_cols[4].metric("Hard-Braking Events", VERIFIED_SNAPSHOT["hard_braking_events"], help="Sudden deceleration events detected via Athena SQL LAG() window functions.")
+    snap_cols[5].metric("Avg Signal Distance", VERIFIED_SNAPSHOT["avg_distance_m"], help="Mean Haversine distance from buses to nearest matched traffic signal.")
+    snap_cols[6].metric("RDS Query Latency", VERIFIED_SNAPSHOT["query_latency"], help="Power BI DirectQuery response time after adding SQL Server composite indexes.")
 
 st.divider()
 
@@ -478,11 +495,11 @@ with tab1:
     fleet_health = classify_risk_tier(avg_risk)
 
     k1, k2, k3, k4, k5 = st.columns(5)
-    k1.metric("Active Buses", f"{active_buses:,}")
-    k2.metric("Avg Speed (km/h)", f"{avg_speed:.2f}")
-    k3.metric("Avg CNG Engine Temp", avg_cng_temp)
-    k4.metric("Avg EV Battery SOC", avg_ev_soc)
-    k5.metric("Avg Maintenance Risk", f"{avg_risk:.2f}", delta=fleet_health, delta_color="off")
+    k1.metric("Active Buses", f"{active_buses:,}", help="Unique simulated buses matching your selected routes and fuel types.")
+    k2.metric("Avg Speed (km/h)", f"{avg_speed:.2f}", help="Mean fleet speed across all simulated 3-second telemetry pings.")
+    k3.metric("Avg CNG Engine Temp", avg_cng_temp, help="Average engine temperature (°C) across active CNG buses.")
+    k4.metric("Avg EV Battery SOC", avg_ev_soc, help="Average battery State of Charge (%) across active Electric buses.")
+    k5.metric("Avg Maintenance Risk", f"{avg_risk:.2f}", delta=fleet_health, delta_color="off", help="Fleet average heuristic risk score (Low < 50, Moderate 50–79.9, High >= 80).")
 
     map_col, right_col = st.columns([1.45, 1.0])
     with map_col:
@@ -759,10 +776,26 @@ with tab4:
     )
 
     pk1, pk2, pk3, pk4 = st.columns(4)
-    pk1.metric("Avg Distance to Nearest Signal", avg_dist_m)
-    pk2.metric("Simulated Hard-Braking Events", f"{total_hb:,}")
-    pk3.metric("Immediate Depot Inspection", f"{immediate_count:,}")
-    pk4.metric("Schedule Maintenance", f"{schedule_count:,}")
+    pk1.metric(
+        "Avg Distance to Nearest Signal",
+        avg_dist_m,
+        help="Mean Haversine distance from each bus ping to its nearest matched traffic signal within the ±0.01° box.",
+    )
+    pk2.metric(
+        "Simulated Hard-Braking Events",
+        f"{total_hb:,}",
+        help="Count of abrupt deceleration pings (speed drop > 15 km/h over a 3-second interval) detected via LAG().",
+    )
+    pk3.metric(
+        "Immediate Depot Inspection",
+        f"{immediate_count:,}",
+        help="Buses exceeding the High Risk threshold requiring same-day depot maintenance triage.",
+    )
+    pk4.metric(
+        "Schedule Maintenance",
+        f"{schedule_count:,}",
+        help="Buses in the Moderate Risk band recommended for preventive workshop inspection in the next cycle.",
+    )
 
     c_left, c_right = st.columns(2)
     with c_left:
